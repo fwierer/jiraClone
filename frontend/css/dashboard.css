@@ -1,0 +1,181 @@
+.task-card {
+  background: white;
+  border: 0.5px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.task-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: #1D9E75;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.task-card:hover::before { opacity: 1; background: #1D9E75; }
+.task-card:hover::before { opacity: 1; }
+.subject-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+.subject-dot { width: 6px; height: 6px; border-radius: 50%; }
+.task-progress-bg {
+  background: #d0d0d0;
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.task-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: block;
+}
+.meta-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #888; }
+.time-badge { font-size: 13px; font-weight: 500; padding: 2px 8px; border-radius: 8px; }
+.over { color: #A32D2D; background: #FCEBEB; }
+.under { color: #0F6E56; background: #E1F5EE; }
+.on-track { color: #185FA5; background: #E6F1FB; }
+
+html {
+  overflow-y: scroll;
+}
+
+body.modal-open {
+  padding-right: 0 !important;
+}
+
+.modal {
+  padding-right: 0 !important;
+}
+
+.task-modal.show {
+  display: grid !important;
+  padding: 16px !important;
+  place-items: center;
+  justify-items: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.task-modal-dialog {
+  position: relative;
+  height: auto;
+  margin: auto !important;
+  left: 0;
+  right: 0;
+  max-width: 820px;
+  min-height: 0;
+  width: min(820px, calc(100% - 32px));
+}
+
+.task-modal-content {
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+}
+
+.task-modal-body {
+  min-height: 360px;
+}
+
+.task-modal-details {
+  flex-shrink: 0;
+  width: 210px;
+}
+
+.weekday-header {
+  background: var(--bs-body-bg, #f8f9fa);
+  border: 0.5px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.weekday-header .day-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.weekday-header .day-date {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.weekday-header.today {
+  background: #1D9E75;
+  border-color: #1D9E75;
+}
+
+.weekday-header.today .day-name {
+  color: white;
+}
+
+.weekday-header.today .day-date {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* fix for scaling problems on tablets text was often cut off! */
+@media (min-width: 600px) and (max-width: 900px) {
+  .task-card {
+    transform: scale(0.65);
+    transform-origin: top left;
+    width: 122%; 
+    margin-bottom: -12px !important;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 1199.98px) {
+  .task-modal-content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .task-modal.show {
+    padding: 10px !important;
+  }
+
+  .task-modal-content {
+    max-height: calc(100dvh - 20px);
+  }
+
+  .task-modal .modal-header,
+  .task-modal .modal-footer {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .task-modal-body {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .task-modal-main {
+    border-bottom: 1px solid var(--bs-border-color);
+    border-right: 0 !important;
+    flex: 0 0 auto;
+    overflow: visible !important;
+    padding: 1rem !important;
+  }
+
+  .task-modal-details {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .task-modal #modalTitle {
+    font-size: 1rem !important;
+  }
+
+  .task-modal #modalDescription {
+    font-size: .85rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 1rem !important;
+  }
+}
